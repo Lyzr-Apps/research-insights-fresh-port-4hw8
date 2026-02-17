@@ -1,0 +1,53 @@
+{
+  "app_name": "InsightLab",
+  "pattern": "manager-subagent",
+  "manager_agent_id": "69948a4521f769b4354d8c83",
+  "agent_ids": {
+    "research_analysis_coordinator": "69948a4521f769b4354d8c83",
+    "transcript_summarizer_agent": "69948a2b7a77c964155b7d7b",
+    "theme_extraction_agent": "69948a2b7a77c964155b7d7d",
+    "report_generator_agent": "69948a2b21f769b4354d8c81"
+  },
+  "primary_agent_id": "69948a4521f769b4354d8c83",
+  "file_output": true,
+  "agents": [
+    {
+      "agent_id": "69948a4521f769b4354d8c83",
+      "name": "Research Analysis Coordinator",
+      "type": "manager",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "file_output": true,
+      "managed_agents": [
+        "69948a2b7a77c964155b7d7b",
+        "69948a2b7a77c964155b7d7d",
+        "69948a2b21f769b4354d8c81"
+      ],
+      "response_schema_file": "response_schemas/research_analysis_coordinator_response.json"
+    },
+    {
+      "agent_id": "69948a2b7a77c964155b7d7b",
+      "name": "Transcript Summarizer Agent",
+      "type": "sub-agent",
+      "provider": "Anthropic",
+      "model": "claude-sonnet-4-5",
+      "response_schema_file": "response_schemas/transcript_summarizer_agent_response.json"
+    },
+    {
+      "agent_id": "69948a2b7a77c964155b7d7d",
+      "name": "Theme Extraction Agent",
+      "type": "sub-agent",
+      "provider": "Google",
+      "model": "gemini-2.5-pro",
+      "response_schema_file": "response_schemas/theme_extraction_agent_response.json"
+    },
+    {
+      "agent_id": "69948a2b21f769b4354d8c81",
+      "name": "Report Generator Agent",
+      "type": "sub-agent",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "response_schema_file": "response_schemas/report_generator_agent_response.json"
+    }
+  ]
+}

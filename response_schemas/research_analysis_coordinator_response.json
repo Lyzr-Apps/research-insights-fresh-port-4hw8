@@ -1,0 +1,186 @@
+{
+  "agent_name": "Research Analysis Coordinator",
+  "agent_id": "69948a4521f769b4354d8c83",
+  "description": "Orchestrates the full user research analysis pipeline - distributes interview transcripts to sub-agents, coordinates summarization with thematic extraction, and aggregates all outputs into a unified structured report ready for stakeholder presentation.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "result": {
+      "report_title": "string",
+      "analysis_context": "string",
+      "executive_summary": "string",
+      "transcript_summaries": [
+        {
+          "transcript_id": "string",
+          "participant": "string",
+          "summary": "string",
+          "key_points": [
+            "string"
+          ],
+          "sentiment": "string",
+          "notable_quotes": [
+            "string"
+          ]
+        }
+      ],
+      "theme_breakdown": {
+        "pain_points": {
+          "items": [
+            {
+              "theme": "string",
+              "description": "string",
+              "frequency": "number",
+              "severity": "string"
+            }
+          ],
+          "count": "number"
+        },
+        "feature_requests": {
+          "items": [
+            {
+              "feature": "string",
+              "description": "string",
+              "frequency": "number",
+              "priority": "string"
+            }
+          ],
+          "count": "number"
+        },
+        "product_areas": {
+          "items": [
+            {
+              "area": "string",
+              "feedback_summary": "string",
+              "sentiment": "string",
+              "mention_count": "number"
+            }
+          ],
+          "count": "number"
+        }
+      },
+      "quantitative_highlights": [
+        {
+          "metric": "string",
+          "value": "string",
+          "context": "string"
+        }
+      ],
+      "cross_interview_patterns": [
+        {
+          "pattern": "string",
+          "evidence": "string",
+          "frequency": "number",
+          "impact": "string"
+        }
+      ],
+      "actionable_recommendations": [
+        {
+          "recommendation": "string",
+          "priority": "string",
+          "rationale": "string",
+          "effort": "string",
+          "impact": "string"
+        }
+      ],
+      "metadata": {
+        "total_transcripts": "number",
+        "analysis_date": "string",
+        "key_statistics": {}
+      }
+    }
+  },
+  "example_response": {
+    "result": {
+      "report_title": "sample string",
+      "analysis_context": "sample string",
+      "executive_summary": "sample string",
+      "transcript_summaries": [
+        {
+          "transcript_id": "sample string",
+          "participant": "sample string",
+          "summary": "sample string",
+          "key_points": [
+            "sample string"
+          ],
+          "sentiment": "sample string",
+          "notable_quotes": [
+            "sample string"
+          ]
+        }
+      ],
+      "theme_breakdown": {
+        "pain_points": {
+          "items": [
+            {
+              "theme": "sample string",
+              "description": "sample string",
+              "frequency": 0,
+              "severity": "sample string"
+            }
+          ],
+          "count": 0
+        },
+        "feature_requests": {
+          "items": [
+            {
+              "feature": "sample string",
+              "description": "sample string",
+              "frequency": 0,
+              "priority": "sample string"
+            }
+          ],
+          "count": 0
+        },
+        "product_areas": {
+          "items": [
+            {
+              "area": "sample string",
+              "feedback_summary": "sample string",
+              "sentiment": "sample string",
+              "mention_count": 0
+            }
+          ],
+          "count": 0
+        }
+      },
+      "quantitative_highlights": [
+        {
+          "metric": "sample string",
+          "value": "sample string",
+          "context": "sample string"
+        }
+      ],
+      "cross_interview_patterns": [
+        {
+          "pattern": "sample string",
+          "evidence": "sample string",
+          "frequency": 0,
+          "impact": "sample string"
+        }
+      ],
+      "actionable_recommendations": [
+        {
+          "recommendation": "sample string",
+          "priority": "sample string",
+          "rationale": "sample string",
+          "effort": "sample string",
+          "impact": "sample string"
+        }
+      ],
+      "metadata": {
+        "total_transcripts": 0,
+        "analysis_date": "sample string",
+        "key_statistics": {}
+      }
+    }
+  },
+  "has_module_outputs": true,
+  "module_outputs_example": {
+    "artifact_files": [
+      {
+        "file_url": "https://example.com/file.pdf"
+      }
+    ]
+  }
+}

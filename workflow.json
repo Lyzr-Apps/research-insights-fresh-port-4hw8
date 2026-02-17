@@ -1,0 +1,101 @@
+{
+  "workflow": {
+    "nodes": [
+      {
+        "id": "input_node",
+        "type": "Input",
+        "label": "Interview Transcripts",
+        "nodeCategory": "input"
+      },
+      {
+        "id": "manager_agent",
+        "type": "Agent",
+        "label": "Research Analysis Coordinator",
+        "nodeCategory": "agent",
+        "agent_id": "69948a4521f769b4354d8c83"
+      },
+      {
+        "id": "summarizer_agent",
+        "type": "Agent",
+        "label": "Transcript Summarizer Agent",
+        "nodeCategory": "agent",
+        "agent_id": "69948a2b7a77c964155b7d7b"
+      },
+      {
+        "id": "theme_agent",
+        "type": "Agent",
+        "label": "Theme Extraction Agent",
+        "nodeCategory": "agent",
+        "agent_id": "69948a2b7a77c964155b7d7d"
+      },
+      {
+        "id": "report_agent",
+        "type": "Agent",
+        "label": "Report Generator Agent",
+        "nodeCategory": "agent",
+        "agent_id": "69948a2b21f769b4354d8c81"
+      },
+      {
+        "id": "output_node",
+        "type": "Output",
+        "label": "Research Report Output",
+        "nodeCategory": "end"
+      }
+    ],
+    "edges": [
+      { "source": "input_node", "target": "manager_agent" },
+      { "source": "manager_agent", "target": "summarizer_agent" },
+      { "source": "manager_agent", "target": "theme_agent" },
+      { "source": "manager_agent", "target": "report_agent" },
+      { "source": "manager_agent", "target": "output_node" }
+    ]
+  },
+  "agents": [
+    {
+      "node_id": "manager_agent",
+      "agent_id": "69948a4521f769b4354d8c83",
+      "name": "Research Analysis Coordinator",
+      "type": "manager",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.3,
+      "top_p": 1,
+      "file_output": true,
+      "managed_agents": [
+        "69948a2b7a77c964155b7d7b",
+        "69948a2b7a77c964155b7d7d",
+        "69948a2b21f769b4354d8c81"
+      ]
+    },
+    {
+      "node_id": "summarizer_agent",
+      "agent_id": "69948a2b7a77c964155b7d7b",
+      "name": "Transcript Summarizer Agent",
+      "type": "sub-agent",
+      "provider": "Anthropic",
+      "model": "claude-sonnet-4-5",
+      "temperature": 0.4,
+      "top_p": 0.95
+    },
+    {
+      "node_id": "theme_agent",
+      "agent_id": "69948a2b7a77c964155b7d7d",
+      "name": "Theme Extraction Agent",
+      "type": "sub-agent",
+      "provider": "Google",
+      "model": "gemini-2.5-pro",
+      "temperature": 0.3,
+      "top_p": 1
+    },
+    {
+      "node_id": "report_agent",
+      "agent_id": "69948a2b21f769b4354d8c81",
+      "name": "Report Generator Agent",
+      "type": "sub-agent",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.5,
+      "top_p": 0.95
+    }
+  ]
+}
